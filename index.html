@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ghost Signal App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Orbitron", sans-serif;
+      background: #111;
+      color: #fff;
+    }
+    .header {
+      text-align: center;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(90deg,#ff004c,#ff7b00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .container {
+      padding: 20px;
+      display: grid;
+      gap: 15px;
+    }
+    .card {
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .blue { background: #1d4ed8; }
+    .lightblue { background: #0284c7; }
+    .black { background: #000; }
+    .pink { background: #be185d; }
+    .text {
+      margin: 5px 0;
+    }
+    .x-value {
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .time {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+    .chance {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">🚀 Ghost Signal App 🚀</div>
+  <div class="container" id="signal-list">
+    <!-- Signals auto insert here -->
+  </div>
+
+  <script>
+    // Example Signal Data
+    const signals = [
+      {x:"10.65x", time:"9:08", chance:"75%", color:"blue"},
+      {x:"1.38x", time:"9:28", chance:"98%", color:"lightblue"},
+      {x:"3.63x", time:"9:55", chance:"76%", color:"blue"},
+      {x:"5.4x", time:"9:35", chance:"77%", color:"black"},
+      {x:"2.40x", time:"9:56", chance:"95%", color:"blue"},
+      {x:"2.32x", time:"9:18", chance:"99%", color:"blue"},
+      {x:"2.11x", time:"9:17", chance:"89%", color:"blue"},
+      {x:"1.48x", time:"9:09", chance:"95%", color:"pink"},
+      {x:"3.30x", time:"9:20", chance:"88%", color:"lightblue"},
+      {x:"9.8x", time:"9:44", chance:"91%", color:"blue"},
+      {x:"2.79x", time:"9:37", chance:"90%", color:"pink"}
+    ];
+
+    const container = document.getElementById("signal-list");
+
+    signals.forEach(sig => {
+      const card = document.createElement("div");
+      card.className = `card ${sig.color}`;
+      card.innerHTML = `
+        <div class="x-value">TEMPO REAL ${sig.x}</div>
+        <div class="time">🕒 ${sig.time}</div>
+        <div class="chance">🎯 ${sig.chance}</div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
